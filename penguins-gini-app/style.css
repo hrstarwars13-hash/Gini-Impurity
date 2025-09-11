@@ -1,0 +1,244 @@
+.main-content {
+    display: flex;
+    flex-direction: row;
+    align-items: flex-start;
+    gap: 0;
+    position: relative;
+    min-height: 90vh;
+    height: 90vh;
+}
+.tree-scroll {
+    flex: 1 1 auto;
+    overflow: auto;
+    min-width: 900px;
+    min-height: 90vh;
+    background: #fafdff;
+    border-radius: 0;
+    box-shadow: none;
+    margin-right: 0;
+    position: relative;
+    height: 100%;
+}
+#tree-svg {
+    width: 1800px;
+    height: 1200px;
+    display: block;
+    background: #fafdff;
+}
+.tree-node-circle {
+    fill: #fff;
+    stroke: #3498db;
+    stroke-width: 3px;
+    cursor: pointer;
+    transition: stroke 0.2s, filter 0.2s;
+    filter: drop-shadow(0 2px 6px rgba(44,62,80,0.10));
+}
+.tree-node-circle.selected {
+    stroke: #e67e22;
+    stroke-width: 5px;
+}
+.tree-node-gini {
+    font-size: 0.9em;
+    font-weight: 700;
+    fill: #3498db;
+    text-anchor: middle;
+    dominant-baseline: middle;
+    pointer-events: none;
+}
+.tree-connector {
+    stroke: #b2bec3;
+    stroke-width: 2px;
+}
+.sidebar {
+    width: 340px;
+    min-height: 600px;
+    background: #fff;
+    border-radius: 12px;
+    box-shadow: 0 2px 16px rgba(44, 62, 80, 0.12);
+    margin-left: 32px;
+    padding: 24px 20px 24px 20px;
+    position: sticky;
+    top: 24px;
+    right: 0;
+    z-index: 10;
+    display: flex;
+    flex-direction: column;
+    align-items: flex-start;
+    transition: opacity 0.2s;
+    height: fit-content;
+    max-height: 90vh;
+    overflow-y: auto;
+}
+.sidebar.hidden {
+    display: none;
+}
+#node-info-content {
+    font-size: 1em;
+    color: #2c3e50;
+}
+.node-info-table {
+    width: 100%;
+    border-collapse: collapse;
+    margin-top: 10px;
+    margin-bottom: 10px;
+}
+.node-info-table th, .node-info-table td {
+    border: 1px solid #eaf6fb;
+    padding: 4px 8px;
+    text-align: left;
+    font-size: 0.98em;
+}
+.sample-grid {
+    display: grid;
+    grid-template-columns: repeat(5, 1fr);
+    gap: 4px;
+    margin-top: 10px;
+}
+.sample-cell {
+    border-radius: 6px;
+    padding: 4px 2px;
+    text-align: center;
+    font-size: 0.95em;
+    color: #fff;
+    font-weight: 600;
+}
+.sample-Adelie { background: #f7b731; }
+.sample-Gentoo { background: #45aaf2; }
+.sample-Chinstrap { background: #eb3b5a; }
+
+body {
+    font-family: 'Inter', 'Segoe UI', Arial, sans-serif;
+    background: #f3f6fa;
+    margin: 0;
+    padding: 0;
+}
+.container {
+    max-width: 100vw;
+    width: 100vw;
+    margin: 0;
+    background: #fff;
+    padding: 0;
+    border-radius: 0;
+    box-shadow: none;
+    min-height: 100vh;
+}
+h1 {
+    text-align: center;
+    color: #1a3a5d;
+    font-size: 2.2em;
+    margin-bottom: 0.2em;
+    font-weight: 700;
+}
+.desc-section {
+    display: none;
+}
+
+.tree-scroll {
+    overflow-x: auto;
+    padding-bottom: 12px;
+}
+#tree-visualization {
+    margin-top: 24px;
+    min-width: 400px;
+    min-height: 200px;
+    background: #fafdff;
+    border-radius: 12px;
+    padding: 32px 24px 32px 24px;
+    font-family: 'Inter', 'Segoe UI', Arial, sans-serif;
+    box-shadow: 0 2px 8px rgba(44, 62, 80, 0.06);
+    position: relative;
+}
+.tree-root {
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+}
+.tree-node {
+    position: relative;
+    min-width: 260px;
+    max-width: 340px;
+    margin: 0 auto 32px auto;
+    padding: 18px 18px 12px 18px;
+    border-radius: 16px;
+    background: #fff;
+    box-shadow: 0 2px 8px rgba(44, 62, 80, 0.10);
+    color: #2c3e50;
+    border-left: 8px solid #3498db;
+    border-top: 2px solid #eaf6fb;
+    border-bottom: 2px solid #eaf6fb;
+    border-right: 2px solid #eaf6fb;
+    transition: box-shadow 0.2s, border 0.2s;
+    margin-bottom: 32px;
+}
+.tree-node.leaf {
+    border-left: 8px solid #27ae60;
+    background: #eafbe7;
+}
+.tree-children {
+    display: flex;
+    justify-content: center;
+    align-items: flex-start;
+    margin-top: 0px;
+    gap: 32px;
+}
+.gini {
+    color: #fff;
+    background: #3498db;
+    border-radius: 12px;
+    padding: 2px 12px;
+    font-size: 1.05em;
+    font-weight: 600;
+    position: absolute;
+    top: 16px;
+    right: 16px;
+    box-shadow: 0 1px 4px rgba(44, 62, 80, 0.08);
+}
+.split-label {
+    font-size: 1.25em;
+    font-weight: 700;
+    color: #1a3a5d;
+    margin-bottom: 12px;
+}
+.class-bar {
+    display: flex;
+    align-items: stretch;
+    margin-top: 10px;
+    margin-bottom: 2px;
+    height: 22px;
+    background: #eaf6fb;
+    border-radius: 8px;
+    overflow: hidden;
+    box-shadow: 0 1px 2px rgba(44, 62, 80, 0.04);
+}
+.class-segment {
+    height: 22px;
+    display: inline-block;
+}
+.class-Adelie { background: #f7b731; }
+.class-Gentoo { background: #45aaf2; }
+.class-Chinstrap { background: #eb3b5a; }
+.class-labels {
+    display: flex;
+    justify-content: space-between;
+    margin-top: 4px;
+    font-size: 0.98em;
+    color: #555;
+}
+.leaf-badge {
+    display: inline-block;
+    background: #27ae60;
+    color: #fff;
+    font-weight: 700;
+    border-radius: 12px;
+    padding: 4px 16px;
+    font-size: 1.1em;
+    margin-top: 10px;
+}
+/* Vertical connectors */
+.tree-connector {
+    width: 2px;
+    background: #b2bec3;
+    margin: 0 auto;
+    height: 24px;
+    display: block;
+}
